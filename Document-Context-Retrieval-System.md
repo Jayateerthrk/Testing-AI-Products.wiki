@@ -8,6 +8,6 @@ Flow:
 3. Performs action so that contents of the file are populated in the respective fields.
 
 Example:
-User ID populated in User ID field
-User name is populated in the Name Field
-Address is populated in the Postal Address field
+* User ID populated in User ID field
+* User name is populated in the Name Field
+* Address is populated in the Postal Address field
