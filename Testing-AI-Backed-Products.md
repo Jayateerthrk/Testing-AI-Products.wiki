@@ -38,9 +38,9 @@ For critical extraction validation, run the same PDF 3–5 times and check wheth
 
 Application has three layers, each with its own failure modes:
 
-Layer 1: **Input Processing**: Can the system correctly read the PDF?
-Layer 2: **LLM Extraction**: Can the LLM understand and pull the right data?
-Layer 3: **Field Mapping**: Does the extracted data land in the right field in the UI?
+1. Layer 1: **Input Processing**: Can the system correctly read the PDF?
+1. Layer 2: **LLM Extraction**: Can the LLM understand and pull the right data?
+1. Layer 3: **Field Mapping**: Does the extracted data land in the right field in the UI?
 
 A bug can hide in any of these three layers. Note that they need different testing techniques to uncover bugs.
 
