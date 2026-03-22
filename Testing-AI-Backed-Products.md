@@ -20,10 +20,10 @@ When the LLM extracts data from a PDF, every output falls into one of four bucke
 You must know which bucket you are in before you conclude if it is pass or fail.
 
 The 4 categories are:
-**1.Correct** — exact or semantically equivalent match to what's in the PDF
-**2.Acceptable variation** — worded differently but meaning is preserved (e.g. "25 mL" vs "25 millilitres")
-**3.Incorrect** — wrong data that came from the PDF but was misread
-**4.Hallucinated** — data that does not appear anywhere in the PDF
+1. **1.Correct** — exact or semantically equivalent match to what's in the PDF
+2. **2.Acceptable variation** — worded differently but meaning is preserved (e.g. "25 mL" vs "25 millilitres")
+3. **3.Incorrect** — wrong data that came from the PDF but was misread
+4. **4.Hallucinated** — data that does not appear anywhere in the PDF
 
 The first two are passes. 
 The last two are bugs. Hallucination is more dangerous, depending on the domain.
