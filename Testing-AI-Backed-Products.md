@@ -44,3 +44,45 @@ Application has three layers, each with its own failure modes:
 
 A bug can hide in any of these three layers. Note that they need different testing techniques to uncover bugs.
 
+Now, lets get in to details of 'What to Test'.
+
+## ## What To Test
+Note: These are high level scenarios. You can go deep in to testing.
+
+### ### Testing Layer 1- Input Processing
+Test every realistic kind of PDF a lab technician might upload:
+
+* * Clean, digitally-created protocol PDF (the happy path)
+* * Scanned PDF (the LLM may receive image text, not machine-readable text — does it degrade gracefully or silently extract garbage?)
+* * PDF with multiple sections and tables (do tables get parsed correctly?)
+* * Password-protected PDF
+* * Very large PDF (50+ pages — does it time out?)
+* * Corrupt or truncated PDF
+* * PDF that is not a lab protocol at all (what does the system do?)
+* * PDF in a non-English language (if applicable)
+* * PDF with repeat data (duplicate the entire content in the PDF)
+* * PDF in different languages (or mixed languages). Example: English, French, Chinese etc
+
+
+### ### Testing Layer 2- LLM Extraction
+
+This is crucial. 
+For each field the system populates, test these:
+
+* * Exact match scenarios — where the PDF states the value unambiguously (e.g. "Temperature: 37°C"). The LLM should extract this correctly nearly 100% of the time.
+* * Ambiguous value scenarios — where the document states a range ("37–39°C") or uses conditionals ("if reagent A, use 25 mL; if reagent B, use 30 mL"). What does the LLM populate? Is that behavior documented and acceptable?
+* * Missing field scenarios — where the protocol simply doesn't mention a field that the system expects. Does the field stay blank? Does it get a default? Does the LLM hallucinate something?
+* * Conflicting information scenarios — where the same value appears twice in the PDF with different figures (a common real-world situation with version-tracked protocols). Which one does the LLM pick?
+* * Units and formatting — "37°C" vs "98.6°F", "25mL" vs "25 ml" vs "25 millilitres". Does the system normalize these to the format the field expects?
+
+### ### Testing Layer 3- Field Mapping
+
+After extraction, verify that each extracted value lands in the right field.
+
+* * Test every field individually and verify it maps to the correct destination
+* * Test fields with similar names (e.g. if there's both a "Sample Volume" and a "Reagent Volume", does the LLM ever swap them?)
+* * Test field character limits — does a long extracted value get truncated, or does it throw an error?
+* * Test field type mismatches — if a field expects a number but the LLM extracts "approximately 25", what happens?
+
+
+
