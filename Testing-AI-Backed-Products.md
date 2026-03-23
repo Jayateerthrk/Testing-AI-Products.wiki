@@ -84,5 +84,39 @@ After extraction, verify that each extracted value lands in the right field.
 * * Test field character limits — does a long extracted value get truncated, or does it throw an error?
 * * Test field type mismatches — if a field expects a number but the LLM extracts "approximately 25", what happens?
 
+## Hallucination Detection
+This is the most critical test type. 
 
+A hallucinated value in a scientific protocol can have serious consequences. 
+
+Here is how you can approach the testing.
+
+Create a set of "sparse PDFs" — protocols where many fields are deliberately omitted. Then verify that the system leaves those fields empty rather than inventing plausible-sounding values.
+
+## UI and System Behavior Testing
+
+* Does the loading state display correctly while the LLM processes?
+* What happens if the LLM call times out?
+* Is there a visual indication of which fields were auto-populated vs manually entered?
+* Can the user override an auto-populated value?
+* Is there an audit trail of what the LLM extracted vs what the user submitted?
+
+## Drift Testing
+
+Drift testing monitors whether the system's behavior changes over time without any deliberate change in code. 
+
+In traditional software, if you not changed anything in the code, the behavior do not change. 
+
+In AI products, that assumption breaks in two ways:
+
+1. **Model drift** — the LLM provider (Anthropic, OpenAI, whoever powers this system) updates or fine-tunes their model. Your application code didn't change. Your prompts didn't change. But the extraction behavior changes. 
+
+2. **Input drift** — the users start uploading PDFs in a slightly different format than when you tested. New protocol templates, new regulatory formats, new sections added by a new vendor. The model may handle these differently even though it handled the old format fine.
+
+Your testing approach should be frequent testing. You need to test frequently even without any code change.
+
+Take your golden PDF library (the baseline PDFs I mentioned above) and run them through the full extraction flow once a week or once a sprint, without any other changes. Make note of the outputs. Compare against your known-good baseline. Any deviation is a drift signal worth investigating.
+That's it.
+
+_**Please note: Your Product Manager or Business Analyst or Subject Matter Expert must define what is 'acceptable' output. **_
 
